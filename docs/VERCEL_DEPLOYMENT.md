@@ -15,3 +15,7 @@ For the `mossvale` project in the `King-Zalogon` team, **Preview Deployments** i
 The guard is defense in depth for branch/PR builds. It does not replace setting the Vercel Production Branch to `main`, and it does not itself publish or promote a deployment.
 
 The game keeps the signed entry gate at its existing ten-minute lifetime. On boot, and once more if required art fails, the game renews that ticket through the authenticated `/api/launch` route before retrying resources. This preserves the private asset boundary while preventing a long-lived tab from misreporting portal redirects as missing artwork.
+
+## Security headers
+
+`next.config.mjs` sends these headers on every route (`/:path*`): `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'` (only that directive; no script/style CSP is enforced), `Strict-Transport-Security: max-age=63072000; includeSubDomains`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`. `/game/*` keeps its additional private `Cache-Control` and `Referrer-Policy: no-referrer`. `POST /api/logout` requires a same-origin `Origin` header. `tests/security-headers.test.mjs` covers both.
