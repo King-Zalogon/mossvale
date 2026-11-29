@@ -20,4 +20,4 @@ none
 
 ## Limitations and next steps
 
-Remaining of #443: enforced CSP for `/game`, dev pages out of production (see #448). `getClaims()` verifies locally only with asymmetric Supabase signing keys; otherwise it makes one Auth call per `/game` request.
+Audit result: no sink needed a fix (see `docs/UI.md`). Remaining of #443: enforced CSP for `/game`, dev pages out of production (see #448). `getClaims()` verifies locally only with asymmetric Supabase signing keys; otherwise it makes one Auth call per `/game` request.
