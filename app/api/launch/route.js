@@ -22,7 +22,7 @@ export async function POST() {
   // cannot loop with a custom trailing-slash redirect. Its relative assets
   // still resolve under `/game/` from this URL.
   const response = NextResponse.json({url: '/game/index.html'});
-  response.cookies.set('mossvale_gate', await createGateTicket(secret), {
+  response.cookies.set('mossvale_gate', await createGateTicket(secret, user.id), {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',

@@ -3,10 +3,16 @@ import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {WebStandardStreamableHTTPServerTransport} from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import {z} from 'zod';
 import {hashMcpToken, readMcpBearer} from '@/lib/mcp/token';
+import {createRateLimiter} from '@/lib/mcp/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 20;
+
+// In-memory and per serverless instance, so the effective ceiling scales with the
+// number of warm instances. It bounds a leaked token's request rate cheaply; a
+// shared limit would need a Supabase table/RPC counter (not built here, see docs).
+const rateLimiter = createRateLimiter({limit: 30, windowMs: 60_000, maxKeys: 1000});
 
 function errorResponse(status, message, headers = {}) {
   return Response.json({error: message}, {status, headers: {'Cache-Control': 'private, no-store', Vary: 'Authorization', ...headers}});
@@ -64,6 +70,8 @@ export async function POST(request) {
   const supabase = createFeedbackClient();
   if (!supabase) return errorResponse(503, 'Mossvale feedback access is not configured.');
   const tokenHash = hashMcpToken(token);
+  const limit = rateLimiter.check(tokenHash);
+  if (!limit.allowed) return errorResponse(429, 'Too many Mossvale MCP requests. Retry later.', {'Retry-After': String(limit.retryAfterSeconds)});
   try {
     if (!(await isAuthorized(supabase, tokenHash))) return errorResponse(401, 'A valid Mossvale MCP bearer token is required.', {'WWW-Authenticate': 'Bearer'});
   } catch {
