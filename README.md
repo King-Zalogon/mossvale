@@ -113,3 +113,17 @@ GitHub Actions is disabled by owner decision. `npm run gate` runs every check an
 The first-adventure content target is present: four biomes, eleven maps, twenty species, and a short ending after the four shrine seals. Remaining work is the linked integration checks and your play feedback; later packs and presentation extras are optional. See the [personal-ready checklist](docs/READY.md) and [roadmap](https://github.com/King-Zalogon/mossvale/issues/1).
 
 See [the detailed plan](docs/FULL_GAME_ROADMAP.md) and [machine-readable backlog](docs/ROADMAP_BACKLOG.json). The superseded larger plan is retained in [the archive](docs/archive/2026-09-30/FULL_GAME_ROADMAP.md).
+
+### Simulate guardian progression
+
+Run from the repository root with the shipped adventure. Keep a JSON snapshot outside the checkout before changing balance.
+
+```sh
+npm run --silent simulate:guardians -- --seeds 10 > ../before.json
+npm run --silent simulate:guardians -- --seeds 10 --baseline ../before.json > ../after.json
+npm run --silent simulate:guardians -- --first 7 --seeds 1
+```
+
+The report includes static pack, route and objective checks from adventure readiness. A blocked adventure exits nonzero. A buildable adventure runs each species solo with three strategies in region order. Each shrine starts with full health, three potions and the listed level (one below the guardian, at least the starting level). Seeds start at 1 by default. Each fight restarts its seed for paired comparisons. Use a fight's `exampleFailure` as `--first` to replay it.
+
+Every matchup runs even after a defeat. Only the first loss or 80-turn stall counts toward `firstStops`. The average `meanRouteTurns` includes the stopping fight. A clear requires all victories for that seed. Extremes rank total independent wins with ties. Deltas are current minus baseline for the same roster, policies, route and seed window. Use 1–1000 seeds. These estimates omit travel, grinding, catches and resource carryover. They cannot prove an adventure is solvable or predict human play time.
