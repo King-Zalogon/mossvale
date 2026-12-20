@@ -1,0 +1,67 @@
+{
+  "sha": "109e63394b8b54ca61dc504665e39bf38a15fc17",
+  "baseSha": "a2c1f7c1201e8aafa1d73eb9298cba9aa0524aee",
+  "startedAt": "2026-12-20T23:04:37.340Z",
+  "node": "v24.22.3",
+  "python": "Python 3.12.14",
+  "pillow": "13.0.0",
+  "playwright": "1.56.1",
+  "os": "linux x64",
+  "stages": [
+    {
+      "name": "catalogue-impact",
+      "status": "pass",
+      "ms": 1294
+    },
+    {
+      "name": "lint",
+      "status": "pass",
+      "ms": 10220
+    },
+    {
+      "name": "format",
+      "status": "pass",
+      "ms": 26184
+    },
+    {
+      "name": "typecheck",
+      "status": "pass",
+      "ms": 13012
+    },
+    {
+      "name": "validate",
+      "status": "pass",
+      "ms": 8635
+    },
+    {
+      "name": "unit",
+      "status": "pass",
+      "ms": 160904
+    },
+    {
+      "name": "art",
+      "status": "skipped",
+      "reason": "No art or Python pipeline changes"
+    },
+    {
+      "name": "browser",
+      "status": "skipped",
+      "reason": "Offline simulator and transitive Node dependency updates only, no browser code changes"
+    },
+    {
+      "name": "build",
+      "status": "pass",
+      "ms": 30830
+    },
+    {
+      "name": "account-api",
+      "status": "pass",
+      "ms": 3925
+    },
+    {
+      "name": "audit",
+      "status": "pass",
+      "ms": 2552
+    }
+  ]
+}

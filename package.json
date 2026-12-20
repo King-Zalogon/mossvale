@@ -14,6 +14,7 @@
     "test": "node scripts/run-tests.mjs",
     "test:authoring": "node --test tests/authoring-tools.test.mjs",
     "composition:briefs": "node scripts/composition-briefs.mjs",
+    "simulate:guardians": "node scripts/guardian-simulation.mjs",
     "combat:balance": "node scripts/combat-balance.mjs",
     "test:browser": "node scripts/run-browser-tests.mjs",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run validate && npm test && npm run art:check",
