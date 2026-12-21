@@ -1,4 +1,5 @@
 /* Canvas rendering of the isometric world and minimap. Reads state; never mutates game rules. */
+import {paintWeather} from './weather.js';
 import {species} from '../data/species.js';
 import {assets, spriteId} from '../data/assets.js';
 import {regions} from '../data/regions.js';
@@ -185,7 +186,16 @@ export function createWorldRenderer({canvas, miniCanvas}) {
       sceneReaction: player.sceneReaction,
       sceneReactionUntil: player.sceneReactionUntil,
     };
-    const all = [...visibleObjects, follow, playerActor].sort((a, b) => a.x + a.y - b.x - b.y);
+    const residents = [];
+    for (const actor of v.field?.actors ?? []) {
+      if (actor.hiddenUntil || Math.hypot(actor.x - player.x, actor.y - player.y) > 16) continue;
+      const portrait = species[actor.spec.id].sprite;
+      const sheet = assets.findIndex(asset => asset.name === assets[portrait].name + '-follower');
+      const id = sprites[sheet]?.naturalWidth ? sheet : portrait;
+      const frame = {...directionPose(assets[id]?.frames, actor.dir), column: followerFrame(actor.distance, actor.moving, v.reducedMotion)};
+      residents.push({x: actor.x, y: actor.y, id, w: 34, kind: 'companion', moving: actor.moving, frame});
+    }
+    const all = [...visibleObjects, ...residents, follow, playerActor].sort((a, b) => a.x + a.y - b.x - b.y);
     const labels = [];
     for (const o of all) {
       const s = point(o.x, o.y);
@@ -254,19 +264,26 @@ export function createWorldRenderer({canvas, miniCanvas}) {
         labels.push({text, color, x: s.x, y: s.y - spriteHeight(o) - 7 * zoom});
       }
     }
+    if (v.field) paintWeather(ctx, v.field.weather, save.playTime, v.reducedMotion);
     drawLabels(labels);
-    if (region === 2) {
-      ctx.fillStyle = '#edf6f0aa';
-      for (let i = 0; i < 34; i++) {
-        const x = (rnd(i, 92, region) * canvas.width + now * 0.014 * (i % 2 ? 1 : -1) + canvas.width * 10) % canvas.width;
-        const y = (rnd(i, 48, region) * canvas.height + now * 0.022) % canvas.height;
-        ctx.fillRect(x, y, 2.5, 2.5);
+    if (!v.field && !v.reducedMotion)
+      if (region === 2) {
+        ctx.fillStyle = '#edf6f0aa';
+        for (let i = 0; i < 34; i++) {
+          const x = (rnd(i, 92, region) * canvas.width + now * 0.014 * (i % 2 ? 1 : -1) + canvas.width * 10) % canvas.width;
+          const y = (rnd(i, 48, region) * canvas.height + now * 0.022) % canvas.height;
+          ctx.fillRect(x, y, 2.5, 2.5);
+        }
+      } else {
+        ctx.fillStyle = '#f7ecb488';
+        for (let i = 0; i < 11; i++)
+          ctx.fillRect(
+            rnd(i, 40, region) * canvas.width + Math.sin(now / 2100 + i) * 9,
+            rnd(i, 32, region) * canvas.height + Math.cos(now / 2600 + i) * 8,
+            2,
+            2,
+          );
       }
-    } else {
-      ctx.fillStyle = '#f7ecb488';
-      for (let i = 0; i < 11; i++)
-        ctx.fillRect(rnd(i, 40, region) * canvas.width + Math.sin(now / 2100 + i) * 9, rnd(i, 32, region) * canvas.height + Math.cos(now / 2600 + i) * 8, 2, 2);
-    }
     if (v.paused) {
       ctx.fillStyle = '#0b231477';
       ctx.fillRect(0, 0, canvas.width, canvas.height);

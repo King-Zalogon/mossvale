@@ -4,15 +4,15 @@
   "sourceHashes": {
     "content/scene-scripts/examples/quality-yard.json": "b0c86955afcfe8d4b4f18faafc0eba49066a1607f6f1cf4354177e3ca384d94b",
     "content/scene-scripts/schema.json": "962b13581bc54da66a3ad2ac6dfc2db2b21beab9711c2ea3d6247088344409c2",
-    "dist/src/controller.js": "a541831c79ba52374234e4eb3b0a47eddd5b2fec8cc78ac1a1d5edb36af506c8",
-    "dist/src/main.js": "67cf5af7b8fd7a34a1f0284fa36fb1ef18bb642d8643a5633fae938119b7ca53",
+    "dist/src/controller.js": "58c7404a576d3389aaab58122b9ade0155426a8c561557fb71060c0e574a377d",
+    "dist/src/main.js": "4940b73b9d90cd43d0650fe7f44a090cfc3d94b003b6bbef943bfc819e298c2f",
     "dist/src/render/sprites.js": "0f5828f7a16e8425206f4bcba0b5f8b9ccac1c5ca60b75cdb634a00cebbf8c41",
     "dist/assets/people/person-red-cap-motion.png": "e0dff61fbb1244c92918feef94eb516e8f4090369a53dd95e90f9c5d6355f8e7",
     "dist/assets/people/person-traveler.png": "59fdaadae4d3c503c8458e406b1e879a5f8ade7281bcf55e2964fdf524f189f1",
     "dist/assets/creatures/creature-fernling-follower.png": "ff783154558df83b6e6cc3001f09ce5214b48c73691df03df37c61f0770265a7",
     "dist/assets/props/chest-wooden.png": "49ed0d898d48f20978b35b1e7f764d4d0c8075d9732c9f1590bf9dfa77dea5d0",
     "dist/src/ui/speech.js": "a19df962494d804ec047f472633da6a58df99234056e0155504582121e868e21",
-    "dist/src/render/world.js": "5842e0682b9ce8ad781d2766be6f43c4676e91f954aa56b1c7ed8b43ddf26133",
+    "dist/src/render/world.js": "8dd80be7fc4e451d9b8b76b1933e149e603f7c79f0ec8c9d42f1a842bbfb30b9",
     "dist/style.css": "5e7eb9ee9df552118d1d099bdcae5976f1a253177625845a4bc19b6a8edaafe5",
     "tests/fixtures/packs/scene-quality-yard/index.json": "a9a0e27d0a42113b990874981fd894d8a9ec7393438621e680e29186a393ffb6",
     "tests/fixtures/packs/scene-quality-yard/maps/start.json": "9a0f813ea42dc2e75ee2e38584b73684e1dca72cbc0502900b8b6d9a294dec2b",
@@ -23,7 +23,7 @@
   "screenshots": [
     {
       "path": "docs/scene-quality/244/desktop-dialogue-1.png",
-      "sha256": "edd169698805cfbf19da4d41c959daab0546530915e5d82fc65911feec187954",
+      "sha256": "7c24c2d7302be685dfbc82d86a8009be45fb7802dd51b222a2b75402b1794b08",
       "viewport": {
         "name": "desktop",
         "width": 1280,
@@ -58,16 +58,16 @@
             "bottom": 485.49342105263156
           },
           "companion": {
-            "left": 453.3798502604167,
-            "right": 502.94840494791663,
-            "top": 454.2894736842105,
-            "bottom": 503.8486842105263
+            "left": 454.29778645833335,
+            "right": 503.86634114583336,
+            "top": 455.20723684210526,
+            "bottom": 504.7664473684211
           },
           "landmark": {
-            "left": 603.0034505208333,
-            "right": 658.99755859375,
-            "top": 466.2203947368421,
-            "bottom": 518.5328947368421
+            "left": 604.8393229166667,
+            "right": 660.8334309895833,
+            "top": 467.1381578947369,
+            "bottom": 519.4506578947369
           },
           "objective": {
             "left": 961.609375,
@@ -76,8 +76,8 @@
             "bottom": 613.78125
           },
           "speaker": {
-            "left": 532.32236328125,
-            "right": 581.8909179687499,
+            "left": 533.2402994791667,
+            "right": 582.8088541666667,
             "top": 365.26644736842104,
             "bottom": 444.19407894736844
           },
@@ -107,7 +107,7 @@
     },
     {
       "path": "docs/scene-quality/244/desktop-dialogue-2.png",
-      "sha256": "2968414f623185b96ef51ee671ecf3953823149380413ca25fa591e985462977",
+      "sha256": "3980dd8e4ee54f1c2474b1917ac0af047e551a52fbda9917dd70be343dffd950",
       "viewport": {
         "name": "desktop",
         "width": 1280,
@@ -142,16 +142,16 @@
             "bottom": 485.49342105263156
           },
           "companion": {
-            "left": 453.3798502604167,
-            "right": 502.94840494791663,
-            "top": 454.2894736842105,
-            "bottom": 503.8486842105263
+            "left": 454.29778645833335,
+            "right": 503.86634114583336,
+            "top": 455.20723684210526,
+            "bottom": 504.7664473684211
           },
           "landmark": {
-            "left": 603.0034505208333,
-            "right": 658.99755859375,
-            "top": 466.2203947368421,
-            "bottom": 518.5328947368421
+            "left": 604.8393229166667,
+            "right": 660.8334309895833,
+            "top": 467.1381578947369,
+            "bottom": 519.4506578947369
           },
           "objective": {
             "left": 961.609375,
@@ -191,7 +191,7 @@
     },
     {
       "path": "docs/scene-quality/244/desktop-offered-supplies.png",
-      "sha256": "0238c9edb78bc2a813e4092a927b5d8e3c50ca09bf2fff1d559c965720c8cdb1",
+      "sha256": "e68a9263c072f2b7d27e9c59905857ba688362985937b9902b5fe85798d4355a",
       "viewport": {
         "name": "desktop",
         "width": 1280,
@@ -221,16 +221,16 @@
             "bottom": 485.49342105263156
           },
           "companion": {
-            "left": 418.49827473958334,
-            "right": 468.06682942708335,
+            "left": 415.7444661458333,
+            "right": 465.3130208333333,
             "top": 436.8519736842105,
             "bottom": 486.4111842105263
           },
           "landmark": {
-            "left": 496.5228515625,
-            "right": 552.5169596354167,
-            "top": 452.45394736842104,
-            "bottom": 504.7664473684211
+            "left": 499.27666015625,
+            "right": 555.2707682291667,
+            "top": 451.5361842105263,
+            "bottom": 503.8486842105263
           },
           "objective": {
             "left": 961.609375,
@@ -245,7 +245,7 @@
     },
     {
       "path": "docs/scene-quality/244/phone-dialogue-1.png",
-      "sha256": "4cd5ef6ea006f32bda7b15f80abadf3eef9bd61c0e037c56df96699fa7f01f8f",
+      "sha256": "0c960baafc0705a9299679044392529415b6c8bde53bec7625d589ac625768c2",
       "viewport": {
         "name": "phone",
         "width": 390,
@@ -280,16 +280,16 @@
             "bottom": 396.5601750547046
           },
           "companion": {
-            "left": 181.61953125,
-            "right": 207.637109375,
-            "top": 380.57337253829326,
-            "bottom": 406.5983998905908
+            "left": 184.2212890625,
+            "right": 210.2388671875,
+            "top": 380.2015864332604,
+            "bottom": 406.226613785558
           },
           "landmark": {
-            "left": 259.3005859375,
-            "right": 289.0349609375,
-            "top": 387.265522428884,
-            "bottom": 414.7776942013129
+            "left": 259.672265625,
+            "right": 289.40664062499997,
+            "top": 388.3808807439825,
+            "bottom": 415.89305251641133
           },
           "objective": {
             "left": 235.59375,
@@ -298,10 +298,10 @@
             "bottom": 796.8125
           },
           "speaker": {
-            "left": 221.3892578125,
-            "right": 247.4068359375,
-            "top": 333.7283233041576,
-            "bottom": 375.3683670678337
+            "left": 221.76093749999998,
+            "right": 247.778515625,
+            "top": 334.4718955142232,
+            "bottom": 376.11193927789935
           },
           "text": {
             "left": 44.59375,
@@ -335,7 +335,7 @@
     },
     {
       "path": "docs/scene-quality/244/phone-dialogue-2.png",
-      "sha256": "45ca8b57bf56aa29b9c87471ccaa75266a9580f060161abfa205bce9f13ae8f8",
+      "sha256": "a4a7799410a47b164a574ff7e5865732f661a3d07a05f96ee520aed36c8dcffc",
       "viewport": {
         "name": "phone",
         "width": 390,
@@ -370,16 +370,16 @@
             "bottom": 396.5601750547046
           },
           "companion": {
-            "left": 181.61953125,
-            "right": 207.637109375,
-            "top": 380.57337253829326,
-            "bottom": 406.5983998905908
+            "left": 184.2212890625,
+            "right": 210.2388671875,
+            "top": 380.2015864332604,
+            "bottom": 406.226613785558
           },
           "landmark": {
-            "left": 259.3005859375,
-            "right": 289.0349609375,
-            "top": 387.265522428884,
-            "bottom": 414.7776942013129
+            "left": 259.672265625,
+            "right": 289.40664062499997,
+            "top": 388.3808807439825,
+            "bottom": 415.89305251641133
           },
           "objective": {
             "left": 235.59375,
@@ -419,7 +419,7 @@
     },
     {
       "path": "docs/scene-quality/244/phone-offered-supplies.png",
-      "sha256": "7cadcacb7e0a8543d7638370fc4a8b746b8ce7001a9c6ef6eb21aacdfcadd328",
+      "sha256": "c32616c608ecaaace446c03e30961fa76701b5255dc47ab0f54c21c3e7f18aab",
       "viewport": {
         "name": "phone",
         "width": 390,
@@ -451,14 +451,14 @@
           "companion": {
             "left": 161.548828125,
             "right": 187.56640625,
-            "top": 369.4197893873086,
-            "bottom": 395.44481673960615
+            "top": 370.535147702407,
+            "bottom": 396.5601750547046
           },
           "landmark": {
-            "left": 204.663671875,
-            "right": 234.398046875,
-            "top": 377.59908369803065,
-            "bottom": 405.1112554704595
+            "left": 201.69023437500002,
+            "right": 231.424609375,
+            "top": 378.7144420131291,
+            "bottom": 406.226613785558
           },
           "objective": {
             "left": 235.59375,

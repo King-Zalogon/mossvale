@@ -1,5 +1,6 @@
 /* Adventure pack manifest (maps/index.json): which maps, creatures and milestones make up one adventure.
    Pure validation; the pack is data on top of the shared systems. Guide: docs/PACKS.md. */
+import {climates} from './field-life.js';
 import {SUPPORT, checkLevel} from '../compatibility.js';
 
 export const PACK_FORMAT = 1;
@@ -31,6 +32,12 @@ export function validatePackMetadata(raw, {required = false, engineVersion, save
   };
   const errors = [];
   const at = (where, message) => errors.push(`pack ${where}: ${message}`);
+  const field = raw?.fieldLife;
+  if (
+    field !== undefined &&
+    (!field || typeof field !== 'object' || Array.isArray(field) || Object.entries(field).some(([id, c]) => !ID.test(id) || !climates.includes(c)))
+  )
+    at('fieldLife', 'expected biome IDs mapped to rain, wind, snow or mist');
   if (required) {
     if (raw?.format !== PACK_FORMAT) at('format', `expected ${PACK_FORMAT}, got ${JSON.stringify(raw?.format)}`);
     if (typeof raw?.id !== 'string' || !ID.test(raw.id)) at('id', 'lowercase-kebab-case id required');

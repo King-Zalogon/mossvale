@@ -2,6 +2,8 @@ import {elementalBeats} from './ui/elemental-beats.js';
 /* Game flow: connects domain rules, menus and services. Owns timers (battle pacing) and screen transitions.
    Everything here may touch the DOM through ui/*; domain/* stays pure. */
 import {nextHint} from './domain/hints.js';
+import {createField, bond, bondLevel, observe} from './domain/field-life.js';
+import {isKnown} from './domain/discovery.js';
 import {species} from './data/species.js';
 import {moves} from './data/moves.js';
 import {regions} from './data/regions.js';
@@ -195,6 +197,9 @@ export function createController(app) {
       save().mapId = map.id;
     }
     game.world = buildWorld(map);
+    const climate = app.fieldLife?.[map.biome];
+    game.field = climate ? createField(game.world, climate, save(), species) : null;
+    audio.setWeather?.(0);
     renderRegion(region, map);
     audio.setRegion(regions[region].id);
   }
@@ -304,10 +309,16 @@ export function createController(app) {
   }
 
   function rest() {
-    restAtCamp(save());
+    const s = save();
+    const cared = game.field && companion(s).hp < maxHP(s, s.active) && bond(s, species[s.active].id, 'care');
+    restAtCamp(s);
     refresh();
     sfx('rest');
-    openRanger('Everyone is rested, and your supplies are topped up. Safe travels!');
+    openRanger(
+      cared
+        ? species[s.active].name + ' leans against you. Your bond grew as you rested. Supplies replenished.'
+        : 'Everyone is rested, and your supplies are topped up. Safe travels!',
+    );
   }
 
   function buy(offerId) {
@@ -428,7 +439,30 @@ export function createController(app) {
     const entry = entryFor(explored, map.id, w, h);
     reveal(entry, w, h, game.player.x, game.player.y);
     const discoverable = game.world.objects.filter(o => !o.route && !o.routeHint);
-    for (const o of discover(entry, discoverable, game.player.x, game.player.y)) if (o.secret) toast(discoveryNotice(o));
+    const discoveries = discover(entry, discoverable, game.player.x, game.player.y);
+    for (const o of discoveries) if (o.secret) toast(discoveryNotice(o));
+    if (game.field) {
+      const friend = species[save().active];
+      if (discoveries.length && bond(save(), friend.id, 'trail') && !discoveries.some(o => o.secret)) {
+        const reaction =
+          friend.type === 'Air'
+            ? ' circles the landmark.'
+            : friend.type === 'Water'
+              ? ' splashes happily.'
+              : friend.type === 'Fire'
+                ? ' glows with excitement.'
+                : ' perks up at the new landmark.';
+        toast(friend.name + reaction + ' Bond +1');
+      }
+      const trust = bondLevel(save(), friend.id);
+      if (trust >= 2 && !discoveries.length) {
+        const near = discoverable.find(o => o.secret && !isKnown(entry, o) && Math.hypot(o.x - game.player.x, o.y - game.player.y) < (trust >= 4 ? 8 : 5));
+        if (near && game.field.hinted !== near) {
+          game.field.hinted = near;
+          toast(friend.name + (trust >= 4 ? ' tugs you toward a hidden find.' : ' pauses. Something is nearby…'));
+        }
+      }
+    }
   }
 
   function askHint() {
@@ -762,6 +796,7 @@ export function createController(app) {
     }
     timeline.cancel();
     game.battle = createBattle(s, rng, spec);
+    if (game.field && !spec.boss && !spec.field) observe(s, species[spec.id].id, game.field.weather.period);
     // This UI-only marker starts the guardian's reveal without entering the
     // save codec. A resumed battle therefore keeps its already-revealed form.
     if (spec.boss) Object.defineProperty(game.battle, 'guardianIntro', {value: true, writable: true, enumerable: false});
@@ -916,6 +951,7 @@ export function createController(app) {
       emit('capture.completed', {species: species[b.id].id, isNew: capture.isNew, joined: capture.joined});
       emit('reward.granted', {source: 'capture', species: species[b.id].id, coins: capture.coins, xp: capture.xp, itemRewards: capture.itemRewards});
     } else if (turn.ended === 'win') {
+      if (game.field) bond(s, species[s.active].id, 'win');
       const reward = turn.events.find(event => event.type === 'win');
       emit('reward.granted', {
         source: reward.newSeal ? 'shrine' : 'battle',

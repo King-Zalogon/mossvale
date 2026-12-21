@@ -4,6 +4,7 @@
 import {CAPS} from './data/economy.js';
 import {TACTICS} from './data/tactics.js';
 import {fieldBehavior} from './domain/creature-behavior.js';
+import {restoreNotes} from './domain/field-life.js';
 import {decodeEntry, encodeEntry} from './domain/discovery.js';
 import {inventoryToSupplies, suppliesToInventory, validateInventoryRules} from './domain/inventory.js';
 import {FOCUS_MAX, FOCUS_START, MAX_XP, OBJECTIVE_MAX_TURNS, OBJECTIVE_REWARD_CAP, PARTY_SIZE, XP_PER_LEVEL} from './config.js';
@@ -137,6 +138,7 @@ function create({species, regions, size, bounds = {}, spawn = {x: 12, y: 13}, pa
       potions: 3,
       coins: 0,
       seen: [starter],
+      fieldNotes: [],
       caught: [starter],
       team: {[starter]: {xp: 0, hp: baseHP(starter)}},
       badges: [],
@@ -330,6 +332,7 @@ function create({species, regions, size, bounds = {}, spawn = {x: 12, y: 13}, pa
     const knownMapIds = new Set([...regions.map(r => r.id), ...Object.keys(bounds)]);
     const visitedMapIds = Array.isArray(raw.visitedMaps) ? raw.visitedMaps.filter(id => typeof id === 'string' && MAP_ID.test(id) && knownMapIds.has(id)) : [];
     s.visitedMaps = [...new Set([...s.visited.map(i => regions[i].id), ...visitedMapIds, s.mapId])];
+    s.fieldNotes = restoreNotes(raw.fieldNotes, species, s.visitedMaps);
     if (inventoryRules) {
       const inventory = normalizeInventory(raw.inventory, s);
       if (!inventory) return null;
@@ -463,6 +466,7 @@ function create({species, regions, size, bounds = {}, spawn = {x: 12, y: 13}, pa
       coins: save.coins,
       ...(inventory ? {inventory} : {}),
       seen: save.seen.map(sid),
+      fieldNotes: save.fieldNotes ?? [],
       caught: save.caught.map(sid),
       team,
       badges: save.badges.map(rid),

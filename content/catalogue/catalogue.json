@@ -8778,6 +8778,186 @@
       }
     },
     {
+      "id": "mechanic:field-bond",
+      "kind": "mechanic",
+      "name": "Companion bonds",
+      "summary": "Earn companion trust through exploration, care and victories.",
+      "status": "available",
+      "scope": "optional-pack",
+      "configuration": [
+        {
+          "name": "fieldLife",
+          "type": "biome to climate mapping",
+          "default": null,
+          "limits": "Optional in pack index. Omit to retain distance encounters."
+        }
+      ],
+      "dependencies": [],
+      "limits": ["Each activity counts once per map up to six stamps."],
+      "examples": [
+        {
+          "intent": "Earn companion trust through exploration, care and victories.",
+          "usage": "Set fieldLife.meadow to rain in the pack index. Rest with an injured active companion.",
+          "expected": "Q shows bond progress. Two stamps enable optional secret hints."
+        }
+      ],
+      "references": ["dist/src/domain/field-life.js", "docs/FIELD_LIFE.md"],
+      "evidence": [
+        {
+          "path": "tests/field-life.test.mjs",
+          "assertion": "Weather bounds and save restoration."
+        },
+        {
+          "path": "tests/field-life.browser.mjs",
+          "assertion": "Resident contact and journal."
+        }
+      ],
+      "details": {
+        "trigger": "Rest with an injured active companion.",
+        "inputs": "Pack climate, zones, position and exploration time.",
+        "sequence": "Earn companion trust through exploration, care and victories.",
+        "results": "Q shows bond progress. Two stamps enable optional secret hints.",
+        "cancellation": "Pause exploration or leave the area.",
+        "errors": "Invalid climate rejected at load.",
+        "persistence": "Play time and field notes persist. Residents regenerate."
+      }
+    },
+    {
+      "id": "mechanic:field-research",
+      "kind": "mechanic",
+      "name": "Field research",
+      "summary": "Record observations by species and period.",
+      "status": "available",
+      "scope": "optional-pack",
+      "configuration": [
+        {
+          "name": "fieldLife",
+          "type": "biome to climate mapping",
+          "default": null,
+          "limits": "Optional in pack index. Omit to retain distance encounters."
+        }
+      ],
+      "dependencies": [],
+      "limits": ["Only visited maps appear in habitat progress."],
+      "examples": [
+        {
+          "intent": "Record observations by species and period.",
+          "usage": "Set fieldLife.meadow to rain in the pack index. Observe during day and dusk.",
+          "expected": "J shows study completion and capture totals."
+        }
+      ],
+      "references": ["dist/src/domain/field-life.js", "docs/FIELD_LIFE.md"],
+      "evidence": [
+        {
+          "path": "tests/field-life.test.mjs",
+          "assertion": "Weather bounds and save restoration."
+        },
+        {
+          "path": "tests/field-life.browser.mjs",
+          "assertion": "Resident contact and journal."
+        }
+      ],
+      "details": {
+        "trigger": "Observe during day and dusk.",
+        "inputs": "Pack climate, zones, position and exploration time.",
+        "sequence": "Record observations by species and period.",
+        "results": "J shows study completion and capture totals.",
+        "cancellation": "Pause exploration or leave the area.",
+        "errors": "Invalid climate rejected at load.",
+        "persistence": "Play time and field notes persist. Residents regenerate."
+      }
+    },
+    {
+      "id": "mechanic:field-residents",
+      "kind": "mechanic",
+      "name": "Wild residents",
+      "summary": "Show moving zone inhabitants using existing species art.",
+      "status": "available",
+      "scope": "optional-pack",
+      "configuration": [
+        {
+          "name": "fieldLife",
+          "type": "biome to climate mapping",
+          "default": null,
+          "limits": "Optional in pack index. Omit to retain distance encounters."
+        }
+      ],
+      "dependencies": [],
+      "limits": ["32 residents per map. Unpopulated zones retain distance encounters."],
+      "examples": [
+        {
+          "intent": "Show moving zone inhabitants using existing species art.",
+          "usage": "Set fieldLife.meadow to rain in the pack index. Approach within two tiles.",
+          "expected": "Moving into contact in the same zone starts battle."
+        }
+      ],
+      "references": ["dist/src/domain/field-life.js", "docs/FIELD_LIFE.md"],
+      "evidence": [
+        {
+          "path": "tests/field-life.test.mjs",
+          "assertion": "Weather bounds and save restoration."
+        },
+        {
+          "path": "tests/field-life.browser.mjs",
+          "assertion": "Resident contact and journal."
+        }
+      ],
+      "details": {
+        "trigger": "Approach within two tiles.",
+        "inputs": "Pack climate, zones, position and exploration time.",
+        "sequence": "Show moving zone inhabitants using existing species art.",
+        "results": "Moving into contact in the same zone starts battle.",
+        "cancellation": "Pause exploration or leave the area.",
+        "errors": "Invalid climate rejected at load.",
+        "persistence": "Play time and field notes persist. Residents regenerate."
+      }
+    },
+    {
+      "id": "mechanic:field-weather",
+      "kind": "mechanic",
+      "name": "Biome weather",
+      "summary": "Vary ambient light, particles and sound with exploration time.",
+      "status": "available",
+      "scope": "optional-pack",
+      "configuration": [
+        {
+          "name": "fieldLife",
+          "type": "biome to climate mapping",
+          "default": null,
+          "limits": "Optional in pack index. Omit to retain distance encounters."
+        }
+      ],
+      "dependencies": [],
+      "limits": ["Only rain, wind, snow and mist."],
+      "examples": [
+        {
+          "intent": "Vary ambient light, particles and sound with exploration time.",
+          "usage": "Set fieldLife.meadow to rain in the pack index. Enter an opted-in biome.",
+          "expected": "Weather cycles every 90 seconds and modulates encounter weights."
+        }
+      ],
+      "references": ["dist/src/domain/field-life.js", "docs/FIELD_LIFE.md"],
+      "evidence": [
+        {
+          "path": "tests/field-life.test.mjs",
+          "assertion": "Weather bounds and save restoration."
+        },
+        {
+          "path": "tests/field-life.browser.mjs",
+          "assertion": "Resident contact and journal."
+        }
+      ],
+      "details": {
+        "trigger": "Enter an opted-in biome.",
+        "inputs": "Pack climate, zones, position and exploration time.",
+        "sequence": "Vary ambient light, particles and sound with exploration time.",
+        "results": "Weather cycles every 90 seconds and modulates encounter weights.",
+        "cancellation": "Pause exploration or leave the area.",
+        "errors": "Invalid climate rejected at load.",
+        "persistence": "Play time and field notes persist. Residents regenerate."
+      }
+    },
+    {
       "id": "mechanic:guardian-combat-form",
       "kind": "mechanic",
       "name": "Shrine combat form",
