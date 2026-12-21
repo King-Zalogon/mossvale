@@ -443,7 +443,8 @@ export function createController(app) {
     for (const o of discoveries) if (o.secret) toast(discoveryNotice(o));
     if (game.field) {
       const friend = species[save().active];
-      if (discoveries.length && bond(save(), friend.id, 'trail') && !discoveries.some(o => o.secret)) {
+      const quiet = () => $('#toast')?.dataset.active !== 'true' && $('#environment-message')?.hidden !== false;
+      if (discoveries.length && bond(save(), friend.id, 'trail') && !discoveries.some(o => o.secret) && quiet()) {
         const reaction =
           friend.type === 'Air'
             ? ' circles the landmark.'
@@ -457,7 +458,7 @@ export function createController(app) {
       const trust = bondLevel(save(), friend.id);
       if (trust >= 2 && !discoveries.length) {
         const near = discoverable.find(o => o.secret && !isKnown(entry, o) && Math.hypot(o.x - game.player.x, o.y - game.player.y) < (trust >= 4 ? 8 : 5));
-        if (near && game.field.hinted !== near) {
+        if (near && game.field.hinted !== near && quiet()) {
           game.field.hinted = near;
           toast(friend.name + (trust >= 4 ? ' tugs you toward a hidden find.' : ' pauses. Something is nearby…'));
         }

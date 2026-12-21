@@ -5,7 +5,7 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {gameHandler} from '../scripts/local-integration.mjs';
 import {codec, newSave, mapsById} from './helpers.mjs';
-import {buildWorld, isWalkable} from '../dist/src/domain/world.js';
+import {buildWorld, isWalkable, zoneAt} from '../dist/src/domain/world.js';
 import {inputForWorldTarget} from './action-script.mjs';
 let world = buildWorld(mapsById['orchard-ruins']);
 const server = createServer(gameHandler(fileURLToPath(new URL('../', import.meta.url)))).listen(0);
@@ -35,7 +35,7 @@ function path(start, target) {
       const nx = x + dx,
         ny = y + dy,
         k = key(nx, ny);
-      if (parents.has(k) || !isWalkable(world, nx * step, ny * step)) continue;
+      if (zoneAt(world, Math.round(nx * step), Math.round(ny * step)) || parents.has(k) || !isWalkable(world, nx * step, ny * step)) continue;
       parents.set(k, key(x, y));
       queue.push([nx, ny]);
     }

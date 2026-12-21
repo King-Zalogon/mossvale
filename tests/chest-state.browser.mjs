@@ -43,7 +43,7 @@ try {
       const ellipse = CanvasRenderingContext2D.prototype.ellipse;
       window.chestDraws = [];
       CanvasRenderingContext2D.prototype.fillRect = function (x, y, w, h) {
-        if (this.canvas.id === 'game' && x === 0 && y === 0 && w === this.canvas.width && h === this.canvas.height) {
+        if (this.canvas.id === 'game' && this.globalAlpha === 1 && x === 0 && y === 0 && w === this.canvas.width && h === this.canvas.height) {
           window.chestDraws = [];
           window.playerGround = null;
         }
