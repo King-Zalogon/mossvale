@@ -40,7 +40,10 @@ test('the world renderer culls before sorting and preserves explicit depth order
   const renderer = read('render/world.js');
   assert.ok(renderer.includes('tilesInBounds(world'));
   assert.ok(renderer.includes('objectsInBounds(world'));
-  assert.ok(renderer.includes('visibleObjects, follow'));
+  const cull = renderer.indexOf('if (actor.hiddenUntil || Math.hypot(actor.x - player.x, actor.y - player.y) > 16) continue;');
+  const append = renderer.indexOf('residents.push(');
+  const drawOrder = renderer.indexOf('[...visibleObjects, ...residents, follow, playerActor].sort(');
+  assert.ok(cull >= 0 && cull < append && append < drawOrder, 'filter distant and hidden residents before sorting the shared draw list');
   assert.equal(
     renderer.slice(renderer.indexOf('function drawWorld'), renderer.indexOf('function drawMinimap')).includes('for (const t of world.tiles)'),
     false,

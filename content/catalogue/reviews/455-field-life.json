@@ -20,6 +20,13 @@
       "disposition": "updated",
       "reason": "Opt-in biome weather, resident contact, journal tasks and bonding share saved exploration time and field notes.",
       "evidence": ["tests/field-life.test.mjs", "tests/field-life.browser.mjs"]
+    },
+    {
+      "paths": ["art/characters/visual-reviews.json"],
+      "entries": ["visual:creature-reedstilt", "visual:creature-rimeskip"],
+      "disposition": "updated",
+      "reason": "Align the four existing battle and habitat image digests with the inspected files already shipped in integration. Owner decisions remain unchanged.",
+      "evidence": ["art/characters/reviews/293/reedstilt-battle.png", "art/characters/reviews/294/rimeskip-battle.png"]
     }
   ]
 }
