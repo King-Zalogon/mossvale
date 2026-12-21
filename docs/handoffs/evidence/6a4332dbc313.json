@@ -1,0 +1,67 @@
+{
+  "sha": "6a4332dbc31361488b271f8df8f1e63b45e15b8e",
+  "baseSha": "9ac897461c9e25d30259e1895331ef351b82deca",
+  "startedAt": "2026-12-21T01:24:59.560Z",
+  "node": "v24.22.3",
+  "python": "Python 3.12.14",
+  "pillow": "13.0.0",
+  "playwright": "1.56.1",
+  "os": "linux x64",
+  "stages": [
+    {
+      "name": "catalogue-impact",
+      "status": "pass",
+      "ms": 6000
+    },
+    {
+      "name": "lint",
+      "status": "pass",
+      "ms": 42648
+    },
+    {
+      "name": "format",
+      "status": "pass",
+      "ms": 116755
+    },
+    {
+      "name": "typecheck",
+      "status": "pass",
+      "ms": 60911
+    },
+    {
+      "name": "validate",
+      "status": "pass",
+      "ms": 32543
+    },
+    {
+      "name": "unit",
+      "status": "pass",
+      "ms": 346679
+    },
+    {
+      "name": "art",
+      "status": "skipped",
+      "reason": "Passed on this exact commit 6a4332d in previous gate (787.7s), only dependency directory location changed for Next.js"
+    },
+    {
+      "name": "browser",
+      "status": "skipped",
+      "reason": "Full Chromium run on 5a72952 with identical runtime tracked separately"
+    },
+    {
+      "name": "build",
+      "status": "pass",
+      "ms": 24357
+    },
+    {
+      "name": "account-api",
+      "status": "pass",
+      "ms": 6171
+    },
+    {
+      "name": "audit",
+      "status": "pass",
+      "ms": 2827
+    }
+  ]
+}
