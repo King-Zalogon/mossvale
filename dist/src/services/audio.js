@@ -93,7 +93,7 @@ export function createAudio({contextFactory = () => new (window.AudioContext || 
       noise.start();
       lfo.start();
       sources.push(noise, lfo);
-      active = {region, gain, sources};
+      active = {region, gain, sources, level, base: profile.noise.g};
     });
   }
 
@@ -113,6 +113,9 @@ export function createAudio({contextFactory = () => new (window.AudioContext || 
   }
 
   return {
+    setWeather(strength) {
+      if (active && context) guard(() => active.level.gain.setTargetAtTime(active.base * (0.6 + 0.5 * strength), context.currentTime, 0.4));
+    },
     get enabled() {
       return enabled;
     },

@@ -5,6 +5,7 @@ import {sceneHasRun} from '../domain/scenes.js';
 import {species} from '../data/species.js';
 import {biomes} from '../data/biomes.js';
 import {moves} from '../data/moves.js';
+import {bondLevel} from '../domain/field-life.js';
 import {regions} from '../data/regions.js';
 import {companion, level, maxHP, moveName, reserve, unlocked} from '../domain/rules.js';
 import {PARTY_SIZE} from '../config.js';
@@ -107,10 +108,44 @@ export function createMenus(app) {
     return found.length
       ? 'Try the tall grass of ' + found.map(ri => regions[ri].short).join(' or ')
       : homeRegion
-        ? `A field clue will appear in ${homeRegion.short}.`
+        ? `A field clue will appear as you explore.`
         : 'Explore to discover';
   };
 
+  function research(s) {
+    if (!app.fieldLife) return '';
+    const progress = ids => ids.filter(i => s.caught.includes(i)).length + '/' + ids.length;
+    const regional = Object.values(app.mapsById)
+      .filter(m => s.visitedMaps.includes(m.id) && m.zones.length)
+      .map(m => esc(m.name) + ' ' + progress([...new Set(m.zones.flatMap(z => z.pool))]));
+    const types = [...new Set(s.seen.map(i => species[i].type))].map(
+      type => esc(type) + ' ' + progress(species.flatMap((sp, i) => (sp.type === type ? [i] : []))),
+    );
+    const w = game.field?.weather;
+    return (
+      '<details class="field-summary"><summary>Research · ' +
+      (w ? esc(w.period) + ' · ' + (w.active ? esc(w.climate) : 'clear') : 'Field notes') +
+      '</summary><p>Befriended by habitat · ' +
+      regional.join(' · ') +
+      '</p><p>By element · ' +
+      types.join(' · ') +
+      '</p><p>Watch from two steps away. Walk closer to meet a wild creature. Look again at dusk.</p></details>'
+    );
+  }
+  function fieldNotes(s, i) {
+    const n = s.fieldNotes?.find(entry => entry.id === species[i].id);
+    if (!n?.count) return '';
+    const location = s.visitedMaps.includes(n.last) ? app.mapsById[n.last]?.name : null;
+    return (
+      '<small>Observations · ' +
+      n.count +
+      (location ? ' · Last near ' + esc(location) : '') +
+      '</small><small>Study · ' +
+      ['day', 'dusk'].map(k => (n.periods.includes(k) ? '✓ ' : '○ ') + k).join(' · ') +
+      (n.periods.length === 2 ? ' · Complete' : '') +
+      '</small>'
+    );
+  }
   function journal(filter = 'all') {
     if (game.battle) return;
     const s = save();
@@ -135,18 +170,19 @@ export function createMenus(app) {
         : '';
     const discoveries = notes.length ? `<section aria-label="Investigation notes"><h3>Discoveries</h3><ul>${notes.join('')}</ul></section>` : '';
     open(
-      `${header('FIELD NOTES FROM THE ISLES', 'Your field journal')}${discoveries}${help}<p>${s.caught.length} of ${species.length} species befriended · ${s.seen.length} discovered · ${species.length - s.seen.length} yet to discover</p><div class="tab-buttons"><button id="all-species" class="${filter === 'all' ? 'selected' : ''}">All species</button><button id="caught-species" class="${filter === 'caught' ? 'selected' : ''}">Befriended</button></div><div class="journal-grid">${ids
+      `${header('FIELD NOTES FROM THE ISLES', 'Your field journal')}${discoveries}${help}${research(s)}<p>${s.caught.length} of ${species.length} species befriended · ${s.seen.length} discovered · ${species.length - s.seen.length} yet to discover</p><div class="tab-buttons"><button id="all-species" class="${filter === 'all' ? 'selected' : ''}">All species</button><button id="caught-species" class="${filter === 'caught' ? 'selected' : ''}">Befriended</button></div><div class="journal-grid">${ids
         .map(i => {
           const sp = species[i];
           const seen = s.seen.includes(i);
           const caught = s.caught.includes(i);
           const home = biomes.find(b => b.id === sp.biome)?.name ?? 'Unknown biome';
           const found = habitats(i)
+            .filter(ri => s.visited.includes(ri))
             .map(ri => regions[ri].short)
             .join(' / ');
           return `<div class="species ${s.active === i ? 'active' : ''}">${seen ? `<canvas id="spec-${i}" width="110" height="110"></canvas>` : '<div class="unseen">?</div>'}<h3>${seen ? sp.name : 'Unknown creature'}</h3><small>${caught ? 'Befriended · Lv. ' + level(s, i) : seen ? 'Seen · ' + sp.type : 'Not yet discovered'}</small><p>${seen ? sp.desc : 'A new friend is waiting along a wild trail.'}</p>${
             seen
-              ? `<small>Home: ${home} · ${sp.role}</small><small>Base battle stats · HP ${sp.stats.hp} · ATK ${sp.stats.attack} · DEF ${sp.stats.defense}</small><small>${sp.personality}</small><small>${moves[sp.move]?.name ?? sp.move} · ${moves[sp.move]?.description ?? sp.desc}</small><small>Field clue: ${sp.encounterHint}</small><small>Seen near: ${found || home}</small>`
+              ? `<small>Home: ${home} · ${sp.role}</small><small>Base battle stats · HP ${sp.stats.hp} · ATK ${sp.stats.attack} · DEF ${sp.stats.defense}</small><small>${sp.personality}</small><small>${moves[sp.move]?.name ?? sp.move} · ${moves[sp.move]?.description ?? sp.desc}</small><small>Field clue: ${s.visited.some(ri => regions[ri].biome === sp.biome) ? sp.encounterHint : 'Explore its home biome.'}</small><small>Habitat: ${found || home}</small>${fieldNotes(s, i)}`
               : `<small>${hint(i)}</small>`
           }${caught ? `<button data-select="${i}" ${s.active === i ? 'disabled' : ''}>${s.active === i ? 'Your companion' : 'Travel together'}</button>` : ''}</div>`;
         })
@@ -173,7 +209,7 @@ export function createMenus(app) {
       const hp = companion(s, i).hp;
       const choose = s.active === i ? 'Active companion' : hp === 0 ? 'Needs a rest' : 'Choose companion';
       const move = `${moveName(s, i)} · ${species[i].type}`;
-      return `<div class="species ${s.active === i ? 'active' : ''}"><canvas id="party-${i}" width="110" height="110"></canvas><h3>${species[i].name}</h3><small>Lv. ${level(s, i)} · ${move}</small><small>${species[i].role}</small><div class="bar"><i style="width:${(hp / maxHP(s, i)) * 100}%;background:${species[i].color}"></i></div><small>${hp} / ${maxHP(s, i)} HP</small><button data-select="${i}" ${s.active === i || hp === 0 ? 'disabled' : ''}>${choose}</button>${
+      return `<div class="species ${s.active === i ? 'active' : ''}"><canvas id="party-${i}" width="110" height="110"></canvas><h3>${species[i].name}</h3><small>Lv. ${level(s, i)} · ${move}</small><small>${species[i].role}</small>${app.fieldLife && !battle ? `<small>Bond · ${bondLevel(s, species[i].id)}/6 · ${bondLevel(s, species[i].id) >= 4 ? 'Keen scout' : bondLevel(s, species[i].id) >= 2 ? 'Scout' : 'Trail friend'}</small>` : ''}<div class="bar"><i style="width:${(hp / maxHP(s, i)) * 100}%;background:${species[i].color}"></i></div><small>${hp} / ${maxHP(s, i)} HP</small><button data-select="${i}" ${s.active === i || hp === 0 ? 'disabled' : ''}>${choose}</button>${
         battle
           ? ''
           : inTeam
@@ -183,7 +219,7 @@ export function createMenus(app) {
     };
     const bench = reserve(s);
     open(
-      `${header('FRIENDS FOR THE TRAIL', 'Your companions', !battle)}<p>${battle ? 'Switching companions uses your turn. Choose a teammate with health remaining.' : `Up to ${PARTY_SIZE} friends fight beside you. The rest wait in the reserve, still earning a share of XP.`}</p><h3 class="party-heading">Team · ${s.party.length} / ${PARTY_SIZE}</h3><div class="journal-grid party-grid">${s.party.map(i => card(i, true)).join('')}</div>${
+      `${header('FRIENDS FOR THE TRAIL', 'Your companions', !battle)}<p>${battle ? 'Switching companions uses your turn. Choose a teammate with health remaining.' : `${app.fieldLife ? 'Grow bonds through new landmarks, victories and healing at camp. Each counts once per map. ' : ''}Up to ${PARTY_SIZE} friends fight beside you. The rest wait in the reserve, still earning a share of XP.`}</p><h3 class="party-heading">Team · ${s.party.length} / ${PARTY_SIZE}</h3><div class="journal-grid party-grid">${s.party.map(i => card(i, true)).join('')}</div>${
         !battle && bench.length
           ? `<h3 class="party-heading">Reserve · ${bench.length}</h3><div class="journal-grid party-grid">${bench.map(i => card(i, false)).join('')}</div>`
           : ''

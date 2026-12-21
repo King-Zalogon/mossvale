@@ -382,6 +382,7 @@ async function boot() {
           ]),
         ),
       );
+      app.fieldLife = rawPack.fieldLife;
       app.inventoryRules = inventoryRules;
       codec = save.create({
         species,
@@ -538,7 +539,12 @@ function loop(t) {
       const [sx, sy] = direction(ui);
       const run = ui.keys.shift || ui.touchRun;
       const zone = movePlayer({world: game.world, player: game.player, pacing, trail: game.trail}, sx, sy, run, dt);
-      if (zone) actions.startWild(zone);
+      if (game.field) {
+        const contact = game.field.step(game.player, dt, pacing.encounterCooldown <= 0 && !!(sx || sy));
+        if (frame % 15 === 0) app.audio.setWeather(game.field.weather.strength);
+        if (contact) actions.beginBattle(contact);
+        else if (zone && !game.field.actors.some(a => a.zone === zone)) actions.startWild(zone);
+      } else if (zone) actions.startWild(zone);
       actions.checkTriggers();
       actions.explore();
       if (!isWalkable(game.world, game.player.x, game.player.y)) Object.assign(game.player, nearestWalkable(game.world, game.player.x, game.player.y)); // stuck recovery
@@ -567,7 +573,7 @@ function loop(t) {
       reducedMotion: app.motionReduced(),
     };
     const t0 = perf ? performance.now() : 0;
-    renderer.drawWorld(view);
+    renderer.drawWorld({...view, field: game.field});
     actions.positionSpeech();
     const t1 = perf ? performance.now() : 0;
     if (frame % 4 === 0) renderer.drawMinimap(view);
@@ -661,6 +667,7 @@ if (debug) {
       sceneBusy: ui.sceneBusy,
       sceneMoving: ui.sceneMoving,
       now: ui.now,
+      field: game.field,
       followerMotion: renderer.followerMotion,
       trail: game.trail,
       world: game.world,

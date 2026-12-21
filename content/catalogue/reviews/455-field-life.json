@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "changes": [
+    {
+      "paths": [
+        "docs/FIELD_LIFE.md",
+        "dist/maps/index.json",
+        "content/catalogue/curated.json",
+        "dist/src/controller.js",
+        "dist/src/domain/pack.js",
+        "dist/src/domain/field-life.js",
+        "dist/src/main.js",
+        "dist/src/render/weather.js",
+        "dist/src/render/world.js",
+        "dist/src/save.js",
+        "dist/src/services/audio.js",
+        "dist/src/ui/menus.js"
+      ],
+      "entries": ["mechanic:field-weather", "mechanic:field-residents", "mechanic:field-research", "mechanic:field-bond"],
+      "disposition": "updated",
+      "reason": "Opt-in biome weather, resident contact, journal tasks and bonding share saved exploration time and field notes.",
+      "evidence": ["tests/field-life.test.mjs", "tests/field-life.browser.mjs"]
+    },
+    {
+      "paths": ["art/characters/visual-reviews.json"],
+      "entries": ["visual:creature-reedstilt", "visual:creature-rimeskip"],
+      "disposition": "updated",
+      "reason": "Align the four existing battle and habitat image digests with the inspected files already shipped in integration. Owner decisions remain unchanged.",
+      "evidence": ["art/characters/reviews/293/reedstilt-battle.png", "art/characters/reviews/294/rimeskip-battle.png"]
+    }
+  ]
+}
